@@ -34,9 +34,10 @@ export class DataService {
 
   constructor(private http: HttpClient) { }
 
-  apiHeaders = new HttpHeaders({
-    'x-auth-token': this.getAccessToken() });
-    options = { headers: this.apiHeaders };
+  // Built per request so a token saved after login is picked up.
+  private get options() {
+    return { headers: new HttpHeaders({ 'x-auth-token': this.getAccessToken() }) };
+  }
 
   loginUser(signForm: SignForm) {
     return this.http.post( BASE_URL + SERVICES_USERS_LOGIN, signForm);
@@ -52,7 +53,8 @@ export class DataService {
 
   getAccessToken() {
     const tokenManager = new TokenManager();
-    return tokenManager.retrieve().accessToken.toString();
+    const token = tokenManager.retrieve();
+    return token && token.accessToken ? token.accessToken.toString() : '';
   }
 
   getInstructors(): Observable<Instructor[]> {

@@ -14,6 +14,7 @@ import { DataService } from 'src/api/data.service';
 
 // Manger
 import { TokenManager } from 'src/managers/TokenManger';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-add-course',
@@ -53,7 +54,7 @@ export class AddCourseComponent implements OnInit {
 
   loginUser() {
     // 1. Create Sign form
-    const signForm = new SignForm('center@gmail.com', '123456');
+    const signForm = new SignForm(environment.demoUser.email, environment.demoUser.password);
     // 2. Send data to api
     this.data.loginUser(signForm).subscribe(
       data => {
@@ -62,7 +63,6 @@ export class AddCourseComponent implements OnInit {
         // Save accessToken in Local Storage
         const tokenManager = new TokenManager();
         tokenManager.store(token);
-        console.log('Token Saved: ' + tokenManager.retrieve().accessToken);
       }
     );
   }
@@ -72,7 +72,7 @@ export class AddCourseComponent implements OnInit {
       data => {
         let user = new User();
         user = data;
-        console.log('Get User Account: ' + user.email);
+        console.log('Account loaded');
       }
     );
   }
